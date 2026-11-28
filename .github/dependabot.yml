@@ -1,13 +1,13 @@
 version: 2
 updates:
-  # Tự động cập nhật riêng lẻ từng Go Module (mở tối đa 100 PRs, kiểm tra hàng ngày)
   - package-ecosystem: "gomod"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
       time: "03:00"
       timezone: "Asia/Ho_Chi_Minh"
-    open-pull-requests-limit: 100
+    open-pull-requests-limit: 5
     rebase-strategy: "auto"
     commit-message:
       prefix: "build(deps)"
@@ -15,15 +15,19 @@ updates:
     labels:
       - "dependencies"
       - "go"
+    groups:
+      all:
+        patterns:
+          - "*"
 
-  # Tự động cập nhật riêng lẻ từng GitHub Action Workflow
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "daily"
+      interval: "weekly"
+      day: "monday"
       time: "03:30"
       timezone: "Asia/Ho_Chi_Minh"
-    open-pull-requests-limit: 100
+    open-pull-requests-limit: 5
     rebase-strategy: "auto"
     commit-message:
       prefix: "build(actions)"
@@ -31,18 +35,26 @@ updates:
     labels:
       - "dependencies"
       - "github-actions"
+    groups:
+      all:
+        patterns:
+          - "*"
 
-  # Tự động cập nhật base image trong Dockerfile
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
       time: "04:00"
       timezone: "Asia/Ho_Chi_Minh"
-    open-pull-requests-limit: 50
+    open-pull-requests-limit: 5
     commit-message:
       prefix: "build(docker)"
       include: "scope"
     labels:
       - "dependencies"
       - "docker"
+    groups:
+      all:
+        patterns:
+          - "*"
