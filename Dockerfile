@@ -1,4 +1,4 @@
-FROM golang:1.27.4-alpine AS builder
+FROM golang:1.27.5-alpine AS builder
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o
     && GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /app/bin/avatar-migrate ./cmd/avatar-migrate \
     && GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags="-s -w" -o /app/bin/bootstrap-admin ./cmd/bootstrap-admin
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 RUN apk --no-cache add ca-certificates tzdata
 
